@@ -25,8 +25,6 @@ label intro_02:
 
     pause 2.0
 
-    "A tela principal muda."
-
     "FALHA DE SINCRONIZAÇÃO."
 
     "SISTEMA DE AUDITORIA COMPROMETIDO."

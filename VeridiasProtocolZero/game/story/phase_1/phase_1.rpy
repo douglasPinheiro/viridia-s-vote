@@ -3,10 +3,12 @@
 # FASE 01 - O ARQUIVO EMBARALHADO
 # ============================================================
 
+default phase_01_seal_recovered = False
 
 label phase_01_intro:
 
     $ phase01_restart()
+    $ phase_01_seal_recovered = False
 
     scene expression Transform(
         "images/backgrounds/central_investigacao.png",
@@ -59,11 +61,9 @@ label phase_01_intro:
         hide dr_l
 
 
-        # Marcar fase concluída
-        # (Integraremos posteriormente ao sistema global de progresso.)
+        $ phase_01_seal_recovered = True
 
-
-        return
+        jump phase_02_intro
 
 
     else:

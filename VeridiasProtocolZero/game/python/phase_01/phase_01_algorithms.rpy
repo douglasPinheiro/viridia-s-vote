@@ -772,6 +772,71 @@ init python:
             phase01_movements = phase01_steps[0].get("movements", 0)
 
     # ========================================================
+    # RESOLVEDOR AUTOMÁTICO DO DESAFIO
+    # ========================================================
+
+    def phase01_resolver():
+        global phase01_algorithm_results
+        global phase01_algorithm_runs
+        global phase01_best_algorithm_choice
+        global phase01_choice_feedback
+        global phase01_choice_confirmed
+        global phase01_completed
+        global phase01_records
+        global phase01_sorted
+        global phase01_comparisons
+        global phase01_movements
+        global phase01_validation_message
+        global phase01_steps
+        global phase01_step_index
+        global phase01_animation_running
+        global phase01_animation_completed
+
+        # Limpar resultados anteriores e executar os três algoritmos
+        phase01_algorithm_results = {}
+        phase01_algorithm_runs = []
+        phase01_best_algorithm_choice = None
+        phase01_choice_feedback = ""
+        phase01_choice_confirmed = False
+        phase01_completed = False
+
+        for algorithm in ("bubble", "merge", "quick"):
+            records = [record.copy() for record in PHASE01_INITIAL_RECORDS]
+            if algorithm == "bubble":
+                comparisons, movements = phase01_bubble_sort(records)
+            elif algorithm == "merge":
+                comparisons, movements = phase01_merge_sort(records)
+            else:
+                comparisons, movements = phase01_quick_sort(records)
+            phase01_register_algorithm_result(algorithm, comparisons, movements)
+
+        # Selecionar automaticamente o algoritmo com menos comparações
+        best = min(
+            ("bubble", "merge", "quick"),
+            key=lambda algorithm: phase01_algorithm_results[algorithm]["comparisons"]
+        )
+        phase01_best_algorithm_choice = best
+
+        # Atualizar a área de registros com a ordenação do algoritmo vencedor
+        phase01_records = [record.copy() for record in PHASE01_INITIAL_RECORDS]
+        if best == "bubble":
+            phase01_comparisons, phase01_movements = phase01_bubble_sort(phase01_records)
+        elif best == "merge":
+            phase01_comparisons, phase01_movements = phase01_merge_sort(phase01_records)
+        else:
+            phase01_comparisons, phase01_movements = phase01_quick_sort(phase01_records)
+
+        phase01_sorted = True
+        phase01_steps = []
+        phase01_step_index = 0
+        phase01_animation_running = False
+        phase01_animation_completed = False
+        phase01_validation_message = "PROTOCOLO CONCLUÍDO."
+
+        # Utiliza a validação normal do jogo para concluir o desafio
+        phase01_confirm_best_algorithm()
+
+    # ========================================================
     # CONFIRMAR HIPÓTESE
     # ========================================================
 

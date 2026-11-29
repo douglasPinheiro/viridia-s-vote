@@ -486,6 +486,16 @@ screen phase_02_challenge():
                 xfill True
                 spacing 12
                 button:
+                    background "#16404F"
+                    hover_background "#1D586B"
+                    sensitive not phase02_completed
+                    action Function(phase02_ui_resolver)
+                    text "RESOLVEDOR // SOLUÇÃO AUTOMÁTICA":
+                        size 13
+                        color "#00E5FF"
+                        bold True
+
+                button:
                     background "#263238"
                     hover_background "#37474F"
                     action Function(phase02_restart)

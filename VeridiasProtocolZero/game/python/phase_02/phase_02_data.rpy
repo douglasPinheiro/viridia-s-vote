@@ -197,6 +197,8 @@ default phase02_queue_completed = False
 default phase02_stack_completed = False
 default phase02_linked_list_completed = False
 default phase02_completed = False
+# Selo concedido após concluir corretamente o desafio
+default phase02_seal_recovered = False
 
 # Etapa atual
 default phase02_current_step = 1

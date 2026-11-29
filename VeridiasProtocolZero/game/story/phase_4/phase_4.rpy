@@ -97,6 +97,8 @@ label phase_04_complete:
         size=(config.screen_width, config.screen_height)
     )
 
+    $ phase_04_seal_recovered = True
+
     # 01 — Analista
     show protagonist happy at protagonist_left
     protagonist "Estado 70 localizado. A árvore permaneceu equilibrada durante todo o processo."
@@ -124,4 +126,4 @@ label phase_04_complete:
     hide protagonist
     with dissolve
 
-    return
+    jump phase_05_intro

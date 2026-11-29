@@ -7,6 +7,7 @@ default phase_05_q1_done = False
 default phase_05_q2_done = False
 default phase_05_q3_done = False
 default phase_05_q4_done = False
+default phase_05_seal_recovered = False
 
 
 # Tela de mensagens do sistema: painel escuro para destacar textos do background.
@@ -43,6 +44,7 @@ label phase_05_intro:
     $ phase_05_q2_done = False
     $ phase_05_q3_done = False
     $ phase_05_q4_done = False
+    $ phase_05_seal_recovered = False
 
     scene expression Transform(
         "images/backgrounds/central_investigacao.png",
@@ -58,22 +60,25 @@ label phase_05_intro:
     dr_l "Os quatro módulos de investigação foram concluídos. Os registros, a cadeia de custódia, as conexões e os estados foram reconstruídos."
     dr_l "Mas o Centro de Validação encontrou uma última pendência: precisamos confirmar a consistência da trilha de auditoria."
 
+    hide dr_l
     show protagonist serious at protagonist_right
     with dissolve
 
     protagonist "Então ainda não podemos emitir o relatório final?"
 
-    show dr_l serious
+    hide protagonist
+    show dr_l serious at dr_l_left
 
     dr_l "Ainda não. Precisamos demonstrar que os procedimentos utilizados em cada etapa estavam corretos."
 
-    hide protagonist
+    hide dr_l
     show augusto neutral at augusto_right
     with dissolve
 
     augusto "Não basta que os resultados pareçam corretos. Precisamos confirmar como chegamos até eles."
 
-    show dr_l neutral
+    hide protagonist
+    show dr_l neutral at dr_l_left
 
     dr_l "Uma última verificação. Quatro perguntas. Uma para cada etapa da investigação."
 
@@ -212,6 +217,7 @@ label phase_05_intro:
 
     dr_l "As quatro verificações foram concluídas. Os critérios de ordenação, processamento, conectividade e indexação foram confirmados."
 
+    hide dr_l
     show pedro happy at pedro_right
     with dissolve
 
@@ -241,6 +247,8 @@ label phase_05_intro:
 
     dr_l "Sim. Todas as verificações foram concluídas."
 
+    $ phase_05_seal_recovered = True
+
     hide dr_l
     with dissolve
 
@@ -266,12 +274,13 @@ label phase_05_intro:
 
     augusto "Você não chegou aqui porque recebeu uma resposta."
 
+    hide augusto
     show protagonist happy at protagonist_right
     with dissolve
 
     protagonist "Cheguei porque consegui reconstruir o caminho."
 
-    hide augusto
+    hide protagonist
     show dr_l neutral at dr_l_left
     with dissolve
 

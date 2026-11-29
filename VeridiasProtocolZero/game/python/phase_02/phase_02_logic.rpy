@@ -27,6 +27,7 @@ init python:
         global phase02_current_evidence, phase02_selected_destination
         global phase02_queue_completed, phase02_stack_completed
         global phase02_linked_list_completed, phase02_completed
+        global phase02_seal_recovered
         global phase02_current_step, phase02_feedback
         global phase02_custody_sequence, phase02_quarantine_sequence
         global phase02_selected_evidence, phase02_linked_list_validation
@@ -47,6 +48,7 @@ init python:
         phase02_stack_completed = False
         phase02_linked_list_completed = False
         phase02_completed = False
+        phase02_seal_recovered = False
 
         phase02_current_step = 1
         phase02_feedback = ""
@@ -262,6 +264,7 @@ init python:
     def phase02_validate_linked_list():
         global phase02_linked_list_validation, phase02_linked_list_completed
         global phase02_completed, phase02_feedback
+        global phase02_seal_recovered
 
         if not phase02_queue_completed:
             phase02_feedback = "A etapa da fila ainda não foi concluída."
@@ -285,7 +288,56 @@ init python:
         phase02_linked_list_validation = True
         phase02_linked_list_completed = True
         phase02_completed = True
+        phase02_seal_recovered = True
         phase02_feedback = PHASE02_MESSAGES["phase_success"]
+        return True
+
+
+    # ========================================================
+    # RESOLVEDOR AUTOMÁTICO
+    # ========================================================
+
+    def phase02_resolver():
+        """Executa automaticamente as três etapas usando a lógica real da fase."""
+        global phase02_feedback, phase02_current_step
+
+        phase02_initialize()
+
+        # QUEUE: processa FIFO e encaminha cada evidência ao destino correto.
+        while not phase02_queue.is_empty():
+            evidence = phase02_get_next_queue_evidence()
+            if evidence is None:
+                break
+            if not phase02_process_evidence(evidence["destination"]):
+                phase02_feedback = "Resolvedor: falha ao processar a fila."
+                return False
+
+        if not phase02_queue_completed:
+            phase02_feedback = "Resolvedor: fila não foi concluída."
+            return False
+
+        # STACK: recupera a quarentena seguindo a ordem LIFO esperada.
+        while not phase02_quarantine_stack.is_empty():
+            if phase02_inspect_stack_evidence() is None:
+                phase02_feedback = "Resolvedor: falha ao inspecionar a pilha."
+                return False
+
+        if not phase02_stack_completed:
+            phase02_feedback = "Resolvedor: pilha não foi concluída."
+            return False
+
+        # LINKED LIST: reconstrói a cadeia na ordem definida pelo protocolo.
+        for evidence_id in PHASE02_EXPECTED_CUSTODY_ORDER:
+            if not phase02_linked_list_add(evidence_id):
+                phase02_feedback = "Resolvedor: falha ao reconstruir a cadeia."
+                return False
+
+        if not phase02_validate_linked_list():
+            phase02_feedback = "Resolvedor: validação final falhou."
+            return False
+
+        phase02_current_step = 3
+        phase02_feedback = "RESOLVEDOR: desafio concluído automaticamente. Selo 02 recuperado."
         return True
 
 
@@ -361,3 +413,7 @@ init python:
 
     def phase02_ui_validate_linked_list():
         phase02_validate_linked_list()
+
+
+    def phase02_ui_resolver():
+        phase02_resolver()

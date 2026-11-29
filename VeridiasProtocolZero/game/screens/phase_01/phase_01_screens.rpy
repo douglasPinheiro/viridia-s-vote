@@ -385,6 +385,13 @@ screen phase_01_challenge():
                                     size 18
                                     color choice_feedback_color
 
+                    # RESOLVEDOR AUTOMÁTICO
+                    textbutton "RESOLVEDOR // SOLUÇÃO AUTOMÁTICA":
+                        action Function(phase01_resolver)
+                        text_size 18
+                        text_color "#FFB347"
+                        text_hover_color "#FFFFFF"
+
                     # EXECUÇÃO TRADICIONAL
                     textbutton "EXECUTAR ORDENAÇÃO":
                         action Function(phase01_execute_sort)

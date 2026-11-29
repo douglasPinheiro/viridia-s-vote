@@ -960,6 +960,70 @@ init python:
 
 
     # ========================================================
+    # RESOLVEDOR AUTOMÁTICO
+    # ========================================================
+
+    def phase03_resolver():
+
+        global phase03_feedback
+        global phase03_completed
+        global phase03_seal_recovered
+
+        # Resolver a BFS usando a mesma função de processamento.
+        bfs_guard = 0
+        while not phase03_bfs_completed and bfs_guard < len(PHASE03_NODES) + 2:
+            expected = phase03_bfs_expected_next()
+            if expected is None:
+                break
+            phase03_bfs_process_selected_node(expected)
+            bfs_guard += 1
+
+        if not phase03_bfs_completed:
+            phase03_feedback = "RESOLVEDOR: não foi possível concluir a BFS."
+            return False
+
+        # Iniciar DFS pela rotina original.
+        if not phase03_dfs_started:
+            if not phase03_initialize_dfs():
+                phase03_feedback = "RESOLVEDOR: não foi possível iniciar a DFS."
+                return False
+
+        # Executar DFS usando escolhas válidas e a lógica de backtracking existente.
+        dfs_guard = 0
+        max_steps = len(PHASE03_NODES) * len(PHASE03_NODES)
+
+        while not phase03_dfs_completed and dfs_guard < max_steps:
+            available = phase03_dfs_available_neighbors()
+
+            if not available:
+                phase03_dfs_auto_backtrack()
+                # Caso o retrocesso deixe a pilha vazia antes de completar,
+                # interrompe para não entrar em loop.
+                if phase03_dfs_stack.is_empty():
+                    break
+                continue
+
+            # A regra existente escolhe vizinhos em ordem alfabética.
+            chosen = available[0]
+            if not phase03_dfs_choose_neighbor(chosen):
+                phase03_feedback = "RESOLVEDOR: erro ao executar a DFS."
+                return False
+
+            dfs_guard += 1
+
+        if not phase03_completed:
+            phase03_feedback = "RESOLVEDOR: a DFS não foi concluída."
+            return False
+
+        phase03_seal_recovered = True
+        phase03_feedback = (
+            "RESOLVEDOR CONCLUÍDO! BFS e DFS executadas com sucesso. "
+            "SELO 03 RECUPERADO."
+        )
+        return True
+
+
+    # ========================================================
     # REINICIAR FASE
     # ========================================================
 

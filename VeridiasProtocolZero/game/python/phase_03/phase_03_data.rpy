@@ -1,3 +1,5 @@
+default phase03_seal_recovered = False
+
 init python:
 
     PHASE03_NODES = {

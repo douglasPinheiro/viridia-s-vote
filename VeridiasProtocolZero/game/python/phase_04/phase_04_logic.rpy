@@ -227,6 +227,36 @@ init python:
             return
         phase04_search_state(key)
 
+
+    def phase04_resolver():
+        """Resolve automaticamente a inserção AVL e a busca final usando as funções de gameplay."""
+        phase04_initialize()
+
+        # Executa todas as inserções seguindo o lado calculado pela lógica original.
+        while store.phase04_progress < len(store.phase04_states):
+            key = store.phase04_states[store.phase04_progress]
+            _, side = phase04_get_insertion_parent_and_side(key)
+            phase04_insert_choice(side)
+
+            # Se a inserção exigir rotação, aplica a direção determinada pelo jogo.
+            if store.phase04_rotation_required:
+                direction = store.phase04_rotation_direction
+                phase04_execute_rotation(direction)
+
+        # Busca o estado-alvo usando a rotina de busca normal.
+        phase04_search_state(70)
+
+        if store.phase04_search_result and store.phase04_search_result.get("found", False):
+            store.phase04_seal_recovered = True
+            store.phase04_feedback = "RESOLVEDOR // DESAFIO CONCLUÍDO"
+            store.phase04_message = "Árvore AVL construída, rebalanceada e estado 70 localizado. Selo 04 recuperado."
+        else:
+            store.phase04_seal_recovered = False
+            store.phase04_feedback = "RESOLVEDOR // FALHA"
+            store.phase04_message = "O resolvedor não conseguiu localizar o estado 70."
+
+        renpy.restart_interaction()
+
     def phase04_reset_challenge():
         phase04_initialize()
         renpy.restart_interaction()

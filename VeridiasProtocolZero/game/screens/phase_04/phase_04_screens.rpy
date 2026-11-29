@@ -388,6 +388,12 @@ screen phase04_challenge():
                                 xfill True
                                 action Function(phase04_search_state, 70)
 
+                    textbutton "RESOLVEDOR // SOLUÇÃO AUTOMÁTICA":
+                        style "f04_button"
+                        text_style "f04_button_text"
+                        xfill True
+                        action Function(phase04_resolver)
+
                     textbutton "REINICIAR DESAFIO":
                         style "f04_button"
                         text_style "f04_button_text"

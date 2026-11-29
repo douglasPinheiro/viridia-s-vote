@@ -22,3 +22,5 @@ default phase04_search_result = None
 
 default phase04_rotation_required = False
 default phase04_rotation_direction = None
+
+default phase04_seal_recovered = False

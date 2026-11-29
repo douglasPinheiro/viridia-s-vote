@@ -619,6 +619,22 @@ screen phase03_console():
 
 
                 # ------------------------------------------------
+                # RESOLVEDOR AUTOMÁTICO
+                # ------------------------------------------------
+
+                if not phase03_completed:
+
+                    textbutton "RESOLVEDOR":
+
+                        action Function(
+                            phase03_resolver
+                        )
+
+                        background Solid("#155C3D")
+                        hover_background Solid("#238954")
+
+
+                # ------------------------------------------------
                 # REINICIAR
                 # ------------------------------------------------
 
