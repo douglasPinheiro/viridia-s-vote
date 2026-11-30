@@ -1,6 +1,6 @@
 # VERÍDIA: PROTOCOLO ZERO
 
-![Capa de VERÍDIA: PROTOCOLO ZERO](VeridiasProtocolZero/cover_veridia.jpg)
+![Capa de VERÍDIA: PROTOCOLO ZERO](VeridiasProtocolZero/cover_veridia.png)
 
 🎮 **Jogue agora:** [VERÍDIA: PROTOCOLO ZERO no itch.io](https://douglas-some-dev.itch.io/veridia-protocolo-zero)
 
