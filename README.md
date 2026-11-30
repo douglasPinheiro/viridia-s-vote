@@ -1,5 +1,9 @@
 # VERÍDIA: PROTOCOLO ZERO
 
+![Capa de VERÍDIA: PROTOCOLO ZERO](VeridiasProtocolZero/cover_veridia.jpg)
+
+🎮 **Jogue agora:** [VERÍDIA: PROTOCOLO ZERO no itch.io](https://douglas-some-dev.itch.io/veridia-protocolo-zero)
+
 **VERÍDIA: PROTOCOLO ZERO** é um jogo de investigação em formato de visual novel, desenvolvido com **Ren'Py**. O jogador acompanha uma investigação em um ambiente tecnológico e resolve desafios relacionados a conceitos de estruturas de dados e algoritmos para avançar na narrativa.
 
 ## Sobre o jogo
