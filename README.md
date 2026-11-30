@@ -24,13 +24,13 @@ As fases contam com um botão **Resolvedor** para executar automaticamente a sol
 
 Confira algumas telas de **VERÍDIA: PROTOCOLO ZERO**:
 
-![Captura de tela 1](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_1.png)
+![Captura de tela 1](VeridiasProtocolZero/captura_de_tela/captura_1.png)
 
-![Captura de tela 2](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_2.png)
+![Captura de tela 2](VeridiasProtocolZero/captura_de_tela/captura_2.png)
 
-![Captura de tela 3](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_3.png)
+![Captura de tela 3](VeridiasProtocolZero/captura_de_tela/captura_3.png)
 
-![Captura de tela 4](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_4.png)
+![Captura de tela 4](VeridiasProtocolZero/captura_de_tela/captura_4.png)
 
 ## Requisitos
 
