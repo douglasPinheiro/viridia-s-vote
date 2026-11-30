@@ -20,6 +20,18 @@ A história é dividida em cinco fases, cada uma apresentando um desafio. Ao con
 
 As fases contam com um botão **Resolvedor** para executar automaticamente a solução do desafio, permitindo testar o fluxo e avançar sem resolver manualmente. A resolução manual continua disponível.
 
+## Capturas de tela
+
+Confira algumas telas de **VERÍDIA: PROTOCOLO ZERO**:
+
+![Captura de tela 1](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_1.png)
+
+![Captura de tela 2](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_2.png)
+
+![Captura de tela 3](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_3.png)
+
+![Captura de tela 4](viridia-s-vote/VeridiasProtocolZero/captura_de_tela/captura_4.png)
+
 ## Requisitos
 
 - Ren'Py SDK compatível com a versão usada no projeto.
